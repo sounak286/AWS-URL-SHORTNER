@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>awshero.shop – Lightning Fast URL Shortener</title>
-    <meta name="description" content="Shorten URLs instantly with awshero.shop. Powered by AWS serverless architecture.">
-    
+    <meta name="description"
+        content="Shorten URLs instantly with awshero.shop. Powered by AWS serverless architecture.">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
     <style>
         :root {
             --bg-deep: #0a0e17;
@@ -52,7 +57,7 @@
         .bg-grid {
             position: fixed;
             inset: 0;
-            background-image: 
+            background-image:
                 linear-gradient(rgba(249, 115, 22, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(249, 115, 22, 0.03) 1px, transparent 1px);
             background-size: 60px 60px;
@@ -91,10 +96,23 @@
         }
 
         @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            25% { transform: translate(30px, -30px) scale(1.05); }
-            50% { transform: translate(-20px, 20px) scale(0.95); }
-            75% { transform: translate(20px, 10px) scale(1.02); }
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+
+            50% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+
+            75% {
+                transform: translate(20px, 10px) scale(1.02);
+            }
         }
 
         /* Header */
@@ -194,8 +212,17 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.2); }
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
         }
 
         .hero h1 {
@@ -226,6 +253,7 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -240,7 +268,7 @@
             border: 1px solid var(--border-subtle);
             border-radius: 24px;
             padding: 2.5rem;
-            box-shadow: 
+            box-shadow:
                 0 25px 50px -12px rgba(0, 0, 0, 0.5),
                 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
             animation: fadeInUp 0.8s ease-out 0.3s both;
@@ -323,17 +351,24 @@
             display: none;
             width: 20px;
             height: 20px;
-            border: 2px solid rgba(255,255,255,0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
             border-top-color: white;
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
         }
 
-        .shorten-btn.loading .btn-text { display: none; }
-        .shorten-btn.loading .spinner { display: inline-block; }
+        .shorten-btn.loading .btn-text {
+            display: none;
+        }
+
+        .shorten-btn.loading .spinner {
+            display: inline-block;
+        }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* Result Area */
@@ -360,6 +395,7 @@
                 opacity: 0;
                 transform: translateY(-10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -397,7 +433,12 @@
             font-size: 1.1rem;
             font-weight: 500;
             color: var(--accent-primary);
+            text-decoration: none;
             word-break: break-all;
+        }
+
+        .result-url:hover {
+            text-decoration: underline;
         }
 
         .copy-btn {
@@ -427,6 +468,124 @@
         .error-message {
             color: var(--error);
             font-size: 0.95rem;
+        }
+
+        /* QR Code Section */
+        .qr-section {
+            display: none;
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            align-items: center;
+            gap: 1.25rem;
+            text-align: left;
+        }
+
+        .qr-section.show {
+            display: flex;
+        }
+
+        .qr-box {
+            background: #ffffff;
+            padding: 0.6rem;
+            border-radius: 12px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        #qrCanvas {
+            display: block;
+            width: 148px;
+            height: 148px;
+        }
+
+        .qr-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .qr-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .qr-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+            margin-bottom: 0.85rem;
+        }
+
+        .qr-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .qr-btn {
+            padding: 0.55rem 0.95rem;
+            background: var(--bg-hover);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .qr-btn:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: #ffffff;
+        }
+
+        .qr-toggle-group {
+            display: inline-flex;
+            background: var(--bg-deep);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            padding: 2px;
+        }
+
+        .qr-toggle-btn {
+            padding: 0.4rem 0.7rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .qr-toggle-btn.active {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 560px) {
+            .qr-section.show {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .qr-actions {
+                justify-content: center;
+            }
         }
 
         /* Stats Section */
@@ -653,6 +812,7 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Background Effects -->
     <div class="bg-grid"></div>
@@ -675,27 +835,22 @@
         <div class="hero-badge">
             Powered by AWS Lambda + DynamoDB
         </div>
-        
+
         <h1>
             Shorten URLs at<br>
             <span>Lightning Speed</span>
         </h1>
-        
+
         <p class="hero-subtitle">
-            Transform long URLs into short, memorable links. 
+            Transform long URLs into short, memorable links.
             Built on serverless architecture for unlimited scale and near-zero latency.
         </p>
 
         <!-- URL Shortener Card -->
         <div class="shortener-card">
             <div class="input-wrapper">
-                <input 
-                    type="url" 
-                    id="urlInput" 
-                    class="url-input" 
-                    placeholder="Paste your long URL here..."
-                    autocomplete="off"
-                >
+                <input type="url" id="urlInput" class="url-input" placeholder="Paste your long URL here..."
+                    autocomplete="off">
                 <button id="shortenBtn" class="shorten-btn">
                     <span class="btn-text">Shorten</span>
                     <div class="spinner"></div>
@@ -705,8 +860,29 @@
             <div id="resultArea" class="result-area">
                 <div class="result-label">Your shortened URL is ready!</div>
                 <div class="result-url-wrapper">
-                    <span id="shortUrl" class="result-url"></span>
+                    <a id="shortUrl" class="result-url" href="#" target="_blank" rel="noopener noreferrer"></a>
                     <button id="copyBtn" class="copy-btn">Copy</button>
+                </div>
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+                <div id="qrSection" class="qr-section">
+                    <div class="qr-box">
+                        <canvas id="qrCanvas" width="168" height="168"></canvas>
+                    </div>
+                    <div class="qr-details">
+                        <div class="qr-title">Scan QR Code</div>
+                        <p id="qrSubtitle" class="qr-subtitle">
+                            Scan with any camera to open the short link and jump straight to your destination.
+                        </p>
+                        <div class="qr-actions">
+                            <button id="downloadQrBtn" type="button" class="qr-btn">⬇ Download PNG</button>
+                            <a id="openShortBtn" href="#" target="_blank" rel="noopener noreferrer" class="qr-btn">↗
+                                Open Link</a>
+                            <div class="qr-toggle-group" role="group" aria-label="QR Code Target">
+                                <button id="qrModeShort" type="button" class="qr-toggle-btn active">Short Link</button>
+                                <button id="qrModeDirect" type="button" class="qr-toggle-btn">Direct Link</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -738,12 +914,14 @@
             <div class="feature-card">
                 <div class="feature-icon">🚀</div>
                 <h3>Blazing Fast</h3>
-                <p>CloudFront edge locations worldwide ensure your redirects happen in milliseconds, no matter where your users are.</p>
+                <p>CloudFront edge locations worldwide ensure your redirects happen in milliseconds, no matter where
+                    your users are.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">📈</div>
                 <h3>Infinite Scale</h3>
-                <p>Lambda and DynamoDB automatically scale to handle millions of requests. Pay only for what you use.</p>
+                <p>Lambda and DynamoDB automatically scale to handle millions of requests. Pay only for what you use.
+                </p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🔒</div>
@@ -753,7 +931,8 @@
             <div class="feature-card">
                 <div class="feature-icon">💰</div>
                 <h3>Cost Effective</h3>
-                <p>Serverless means no idle resources. Handle thousands of requests for pennies with the AWS free tier.</p>
+                <p>Serverless means no idle resources. Handle thousands of requests for pennies with the AWS free tier.
+                </p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">📊</div>
@@ -802,27 +981,47 @@
 
     <!-- Footer -->
     <footer>
-        <p>Built with ❤️ by <a href="https://www.youtube.com/@awsandevops" target="_blank">Madhukar Reddy</a> | Powered by AWS Serverless</p>
+        <p>Built with ❤️ by <a
+                href="https://www.linkedin.com/in/sounak-kumar-mondal-2660b7314/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BUrF2WSAITNeUOmUttPH55A%3D%3D"
+                target="_blank">SOunak Kumar Mondal</a> | Powered by AWS Serverless</p>
     </footer>
 
     <script>
         // ============================================================
         // CONFIGURATION - UPDATE THIS WITH YOUR API GATEWAY ENDPOINT
         // ============================================================
-        const API_BASE_URL = 'https://aadya.shop';
+        const API_BASE_URL =
+            window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+                ? window.location.origin
+                : 'https://aadya.shop';
         // Example: 'https://abc123xyz.execute-api.ap-south-1.amazonaws.com/prod'
         // ============================================================
 
         const urlInput = document.getElementById('urlInput');
         const shortenBtn = document.getElementById('shortenBtn');
         const resultArea = document.getElementById('resultArea');
+        const resultLabel = resultArea.querySelector('.result-label');
+        const resultUrlWrapper = resultArea.querySelector('.result-url-wrapper');
         const shortUrlEl = document.getElementById('shortUrl');
         const copyBtn = document.getElementById('copyBtn');
+        const errorMessageEl = document.getElementById('errorMessage');
+        const qrSection = document.getElementById('qrSection');
+        const qrCanvas = document.getElementById('qrCanvas');
+        const qrSubtitle = document.getElementById('qrSubtitle');
+        const downloadQrBtn = document.getElementById('downloadQrBtn');
+        const openShortBtn = document.getElementById('openShortBtn');
+        const qrModeShort = document.getElementById('qrModeShort');
+        const qrModeDirect = document.getElementById('qrModeDirect');
+
+        let currentShortUrl = '';
+        let currentLongUrl = '';
+        let currentShortId = 'short-link';
+        let qrMode = 'short';
 
         // Shorten URL
         async function shortenUrl() {
             const url = urlInput.value.trim();
-            
+
             if (!url) {
                 showError('Please enter a URL');
                 return;
@@ -848,7 +1047,8 @@
                 const data = await response.json();
 
                 if (response.ok && data.short_url) {
-                    showSuccess(data.short_url);
+                    showSuccess(data.short_url, url, data.short_id || 'short-link');
+                    loadStats();
                 } else {
                     showError(data.error || data.message || 'Failed to shorten URL');
                 }
@@ -870,21 +1070,98 @@
             }
         }
 
-        function showSuccess(shortUrl) {
+        function renderQrCode(targetUrl) {
+            if (!targetUrl || typeof window.qrcode !== 'function') {
+                qrSection.classList.remove('show');
+                return;
+            }
+
+            const qr = window.qrcode(0, 'M');
+            qr.addData(targetUrl);
+            qr.make();
+
+            const moduleCount = qr.getModuleCount();
+            const size = 240;
+            const quietZone = 16;
+            const cellSize = (size - quietZone * 2) / moduleCount;
+
+            qrCanvas.width = size;
+            qrCanvas.height = size;
+            const ctx = qrCanvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+            ctx.fillStyle = '#0a0e17';
+
+            for (let row = 0; row < moduleCount; row++) {
+                for (let col = 0; col < moduleCount; col++) {
+                    if (qr.isDark(row, col)) {
+                        const x = Math.round(quietZone + col * cellSize);
+                        const y = Math.round(quietZone + row * cellSize);
+                        const w = Math.ceil(quietZone + (col + 1) * cellSize) - x;
+                        const h = Math.ceil(quietZone + (row + 1) * cellSize) - y;
+                        ctx.fillRect(x, y, w, h);
+                    }
+                }
+            }
+
+            qrSection.classList.add('show');
+        }
+
+        function updateQrTarget(mode) {
+            qrMode = mode;
+            qrModeShort.classList.toggle('active', mode === 'short');
+            qrModeDirect.classList.toggle('active', mode === 'direct');
+            const target = mode === 'direct' ? currentLongUrl : currentShortUrl;
+            const isLocal = currentShortUrl.includes('localhost') || currentShortUrl.includes('127.0.0.1');
+            if (mode === 'direct') {
+                qrSubtitle.textContent = 'Encoded with your direct destination URL for instant scanning anywhere.';
+            } else if (isLocal) {
+                qrSubtitle.textContent = 'Encoded with your short link (redirects to destination). Switch to Direct Link if scanning from a phone while testing on localhost.';
+            } else {
+                qrSubtitle.textContent = 'Scan with any camera to open the short link and jump straight to your destination.';
+            }
+            renderQrCode(target);
+        }
+
+        function showSuccess(shortUrl, longUrl, shortId) {
+            currentShortUrl = shortUrl;
+            currentLongUrl = longUrl;
+            currentShortId = shortId;
+
             resultArea.classList.remove('error');
             resultArea.classList.add('show');
-            resultArea.querySelector('.result-label').style.display = 'flex';
-            resultArea.querySelector('.result-url-wrapper').style.display = 'flex';
+            resultLabel.style.display = 'flex';
+            resultUrlWrapper.style.display = 'flex';
+            errorMessageEl.style.display = 'none';
+
             shortUrlEl.textContent = shortUrl;
+            shortUrlEl.href = shortUrl;
+            openShortBtn.href = shortUrl;
             copyBtn.textContent = 'Copy';
             copyBtn.classList.remove('copied');
+
+            updateQrTarget(qrMode);
         }
 
         function showError(message) {
             resultArea.classList.add('show', 'error');
-            resultArea.querySelector('.result-label').style.display = 'none';
-            resultArea.querySelector('.result-url-wrapper').innerHTML = `<span class="error-message">❌ ${message}</span>`;
+            resultLabel.style.display = 'none';
+            resultUrlWrapper.style.display = 'none';
+            qrSection.classList.remove('show');
+            errorMessageEl.style.display = 'block';
+            errorMessageEl.textContent = `❌ ${message}`;
         }
+
+        qrModeShort.addEventListener('click', () => updateQrTarget('short'));
+        qrModeDirect.addEventListener('click', () => updateQrTarget('direct'));
+
+        downloadQrBtn.addEventListener('click', () => {
+            if (!currentShortUrl) return;
+            const link = document.createElement('a');
+            link.download = `${currentShortId}-qr.png`;
+            link.href = qrCanvas.toDataURL('image/png');
+            link.click();
+        });
 
         // Copy to clipboard
         copyBtn.addEventListener('click', async () => {
@@ -928,8 +1205,9 @@
                 document.getElementById('totalUrls').textContent = '1,000+';
             }
         }
-        
+
         loadStats();
     </script>
 </body>
+
 </html>
